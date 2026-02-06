@@ -2,99 +2,154 @@
 
 ## Project Overview
 
-**book-landing-** is a book landing page project. This repository is currently in its initial state and will be built out with web technologies for showcasing and promoting a book.
+**book-landing-** is a greenfield project for building a book landing page — a single-page marketing site designed to showcase and promote a book. The repository is in its initial bootstrapping phase with no source code or dependencies yet.
 
-## Repository Status
+## Current State
 
-This is a freshly initialized repository. As the project evolves, this document should be updated to reflect the actual tooling, structure, and conventions adopted.
+- **Status:** Pre-development — no framework, dependencies, or source code installed yet
+- **Files:** Only this `CLAUDE.md` exists alongside `.git/`
+- **Next step:** Choose a tech stack, initialize `package.json`, and scaffold the project
 
-## Expected Technology Stack
-
-Based on the project type (book landing page), the following stack is likely:
-
-- **Framework:** React, Next.js, Astro, or static HTML/CSS
-- **Styling:** Tailwind CSS, CSS Modules, or styled-components
-- **Build Tool:** Vite, Next.js, or similar
-- **Package Manager:** npm or pnpm
-- **Language:** TypeScript or JavaScript
-
-> **Update this section** once the tech stack is chosen and dependencies are installed.
-
-## Project Structure
+## Repository Structure
 
 ```
 book-landing-/
 ├── CLAUDE.md          # This file — AI assistant guide
-└── .git/              # Git repository metadata
+└── .git/              # Git repository
 ```
 
-> **Update this section** as the project structure grows (e.g., `src/`, `public/`, `components/`, etc.).
+When the project is scaffolded, the expected structure will follow this pattern:
+
+```
+book-landing-/
+├── CLAUDE.md
+├── package.json
+├── tsconfig.json           # If using TypeScript
+├── vite.config.ts          # Or next.config.js, astro.config.mjs
+├── tailwind.config.js      # If using Tailwind CSS
+├── .eslintrc.json          # Linting configuration
+├── .prettierrc             # Formatting configuration
+├── .gitignore
+├── public/                 # Static assets (images, fonts, favicon)
+│   ├── images/
+│   └── fonts/
+├── src/
+│   ├── components/         # Reusable UI components
+│   ├── sections/           # Page sections (hero, about, testimonials, etc.)
+│   ├── styles/             # Global styles, variables, utilities
+│   ├── assets/             # Imported assets (processed by build tool)
+│   └── index.tsx           # Entry point (or pages/ for Next.js/Astro)
+└── tests/                  # Test files
+```
+
+## Recommended Technology Stack
+
+For a book landing page, prefer lightweight, fast-loading tools:
+
+| Layer | Recommended | Alternatives |
+|-------|-------------|-------------|
+| **Framework** | Astro or Vite + React | Next.js, plain HTML/CSS |
+| **Language** | TypeScript | JavaScript |
+| **Styling** | Tailwind CSS | CSS Modules, vanilla CSS |
+| **Build Tool** | Vite | Next.js built-in, Astro built-in |
+| **Package Manager** | npm | pnpm |
+| **Testing** | Vitest + Playwright | Jest, Cypress |
+| **Linting** | ESLint + Prettier | Biome |
+
+**Key consideration:** This is a landing page — keep the JS bundle minimal. Prefer static rendering (SSG) over client-side rendering. Every kilobyte matters for page load speed and SEO.
 
 ## Development Commands
 
-> **Fill in** once `package.json` and build tooling are configured.
+These commands should be configured in `package.json` once the project is initialized:
 
 | Command | Purpose |
 |---------|---------|
 | `npm install` | Install dependencies |
-| `npm run dev` | Start development server |
-| `npm run build` | Production build |
-| `npm run lint` | Run linter |
-| `npm test` | Run tests |
+| `npm run dev` | Start development server with hot reload |
+| `npm run build` | Create production build |
+| `npm run preview` | Preview production build locally |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Run Prettier |
+| `npm test` | Run unit/component tests |
+| `npm run test:e2e` | Run end-to-end tests |
 
 ## Coding Conventions
 
-### General
+### General Principles
 
-- Keep the landing page performant — minimize JavaScript bundle size
-- Prioritize accessibility (semantic HTML, ARIA labels, keyboard navigation)
-- Ensure responsive design across mobile, tablet, and desktop viewports
-- Optimize images (use WebP/AVIF, provide width/height, lazy-load below the fold)
+- **Performance first** — minimize JavaScript, prefer CSS for animations, lazy-load below-the-fold content
+- **Accessibility required** — semantic HTML, ARIA labels, keyboard navigation, color contrast compliance (WCAG 2.1 AA)
+- **Responsive design** — mobile-first approach, test at 320px, 768px, 1024px, 1440px breakpoints
+- **SEO** — proper heading hierarchy (single `<h1>`), meta tags, Open Graph data, structured data (JSON-LD)
 
 ### File Naming
 
-- Use kebab-case for file and directory names (e.g., `hero-section.tsx`)
-- Use PascalCase for React/component files if the framework convention requires it
+- **Directories and non-component files:** kebab-case (`hero-section.css`, `use-scroll.ts`)
+- **React/component files:** PascalCase (`HeroSection.tsx`, `BookCover.tsx`)
+- **Test files:** co-located with source, named `*.test.ts` or `*.test.tsx`
+
+### Image Optimization
+
+- Use WebP or AVIF formats with fallbacks
+- Always specify `width` and `height` attributes to prevent layout shift
+- Lazy-load images below the fold (`loading="lazy"`)
+- Serve responsive images with `srcset` where appropriate
+- Compress all images before committing
+
+### CSS / Styling
+
+- Use design tokens or CSS custom properties for colors, spacing, and typography
+- Avoid inline styles except for dynamic values
+- Keep specificity low — prefer utility classes or component-scoped styles
 
 ### Git Workflow
 
-- Write clear, concise commit messages in imperative mood (e.g., "Add hero section layout")
-- Keep commits focused — one logical change per commit
-- Branch naming: `feature/`, `fix/`, `chore/` prefixes
+- **Commit messages:** imperative mood, concise (`Add hero section layout`, `Fix mobile nav overflow`)
+- **Commit scope:** one logical change per commit
+- **Branch prefixes:** `feature/`, `fix/`, `chore/`, `claude/`
 
-## Key Sections (Typical Book Landing Page)
+## Page Sections Reference
 
-A book landing page typically includes these sections — use this as a reference when building:
+A book landing page typically includes these sections (implement in order of priority):
 
-1. **Hero** — Book cover, title, tagline, primary CTA (buy/preorder)
-2. **About the Book** — Synopsis or description
-3. **Author Bio** — Photo and background
-4. **Testimonials/Reviews** — Social proof and endorsements
-5. **Chapter Preview / Table of Contents** — Sneak peek of content
-6. **Purchase Options** — Links to retailers (Amazon, etc.)
-7. **Newsletter Signup** — Email capture for updates
-8. **Footer** — Copyright, social links, legal
+| Priority | Section | Key Elements |
+|----------|---------|-------------|
+| 1 | **Hero** | Book cover image, title, tagline, primary CTA (buy/preorder) |
+| 2 | **About the Book** | Synopsis, key themes, what readers will learn |
+| 3 | **Purchase Options** | Links to retailers (Amazon, Barnes & Noble, etc.), pricing |
+| 4 | **Author Bio** | Photo, credentials, background |
+| 5 | **Testimonials** | Reader/critic reviews, star ratings, social proof |
+| 6 | **Chapter Preview** | Table of contents or sample chapter excerpt |
+| 7 | **Newsletter Signup** | Email capture form for updates |
+| 8 | **Footer** | Copyright, social links, privacy policy, contact |
 
-## Testing
+## Testing Strategy
 
-> **Update** once a testing framework is adopted.
+Landing pages need lightweight but targeted testing:
 
-- Prefer lightweight testing for landing pages (e.g., Vitest or Playwright for E2E)
-- Test critical user flows: CTA clicks, form submissions, responsive breakpoints
+- **Visual regression:** screenshot tests for key breakpoints
+- **E2E flows:** CTA button clicks, form submissions (newsletter signup), navigation
+- **Accessibility:** automated a11y audits (axe-core) on all sections
+- **Performance:** Lighthouse CI checks (target scores: Performance 90+, Accessibility 100, Best Practices 100, SEO 100)
 
 ## Deployment
 
-> **Update** once a hosting/deployment strategy is chosen.
+Recommended platforms for static landing pages:
 
-Common options for landing pages:
-- Vercel, Netlify, Cloudflare Pages, or GitHub Pages
-- Ensure production builds are tested before deploy
+- **Vercel** — zero-config for Next.js/Vite, automatic preview deploys
+- **Netlify** — form handling built-in (useful for newsletter signup)
+- **Cloudflare Pages** — fast global CDN, generous free tier
+- **GitHub Pages** — simplest option for fully static sites
 
-## Notes for AI Assistants
+Always verify production builds locally (`npm run build && npm run preview`) before deploying.
 
-- **Read before editing:** Always read existing files before proposing changes.
-- **Minimal changes:** Make only the changes requested. Avoid unnecessary refactoring.
-- **Performance matters:** This is a landing page — every kilobyte counts. Avoid heavy libraries.
-- **Accessibility:** All interactive elements must be keyboard-accessible with proper ARIA attributes.
-- **SEO:** Use semantic HTML, proper heading hierarchy, meta tags, and Open Graph data.
-- **Update this file:** When adding new tooling, dependencies, or conventions, update this CLAUDE.md to keep it current.
+## Instructions for AI Assistants
+
+1. **Read before editing** — always read existing files before making changes
+2. **Minimal changes** — implement only what is requested; avoid unnecessary refactoring or additions
+3. **Performance budget** — avoid heavy libraries; prefer native browser APIs and CSS over JS solutions
+4. **Accessibility is non-negotiable** — all interactive elements must be keyboard-accessible with proper ARIA attributes
+5. **Update this file** — when adding tooling, dependencies, or conventions, update this CLAUDE.md to reflect the current state
+6. **Test your changes** — run the build and any configured linters/tests after making changes
+7. **Keep images optimized** — never commit unoptimized images; use appropriate formats and compression
+8. **Semantic HTML** — use proper elements (`<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`) over generic `<div>` soup
